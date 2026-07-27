@@ -1,8 +1,20 @@
-stage('Push to DockerHub') {
-    steps {
-        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
-            sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
-            sh 'docker push pragyasingh11/mlops-iris:latest'
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/PragyaSingh1109/mlops-iris.git'
+            }
+        }
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t pragyasingh11/mlops-iris:latest .'
+            }
+        }
+        stage('Push to DockerHub') {
+            steps {
+                sh 'docker push pragyasingh11/mlops-iris:latest'
+            }
         }
     }
 }
