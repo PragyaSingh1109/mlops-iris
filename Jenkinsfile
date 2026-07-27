@@ -3,17 +3,18 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/PragyaSingh1109/mlops-iris.git'
+                git 'https://github.com/PragyaSingh109/mlops-iris.git'
             }
         }
-        stage('Build Docker Image') {
+        stage('Build') {
             steps {
-                sh 'docker build -t pragyasingh11/mlops-iris:latest .'
+                bat 'docker build -t pragyasingh11/mlops-iris:latest .'
             }
         }
-        stage('Push to DockerHub') {
+        stage('Push') {
             steps {
-                sh 'docker push pragyasingh11/mlops-iris:latest'
+                bat 'echo dckr_pat_tumhara_token | docker login -u pragyasingh11 --password-stdin'
+                bat 'docker push pragyasingh11/mlops-iris:latest'
             }
         }
     }
