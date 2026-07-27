@@ -13,8 +13,13 @@ pipeline {
         }
         stage('Push') {
             steps {
-                bat 'echo dckr_pat_tumhara_token | docker login -u pragyasingh11 --password-stdin'
-                bat 'docker push pragyasingh11/mlops-iris:latest'
+                withCredentials([usernamePassword(credentialsId: 'docker-hub-credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    bat '''
+                        @echo off
+                        echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin
+                        docker push pragyasingh11/mlops-iris:latest
+                    '''
+                }
             }
         }
     }
