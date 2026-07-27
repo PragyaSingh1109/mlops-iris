@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/PragyaSingh109/mlops-iris.git'
+                git 'https://github.com/PragyaSingh1109/mlops-iris.git'
             }
         }
         stage('Build') {
